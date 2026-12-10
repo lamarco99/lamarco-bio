@@ -6,117 +6,138 @@
     <title>LaMarco Collins | Wellness Educator, Speaker & Founder of SOLIFIC</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --forest: #183a2d;
+            --white: #fff;
+            --copy: #e0ece4;
+            --trim: rgb(255 255 255 / 32%);
+            --soft: #e5efe7;
+            --content-width: 940px;
+            --media-width: 740px;
+            --gutter: clamp(20px, 5vw, 54px);
+            --section-space: clamp(42px, 7vw, 82px);
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root { --lux-black: #111111; --charcoal: #2B2B2B; --gold: #C8A96B; --bronze: #8C6A43; --ivory: #F8F5EF; --soft-ivory: #FFFCF6; --muted: #6E675B; --line: rgba(140, 106, 67, 0.18); }
         html { scroll-behavior: smooth; }
-
-        body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--lux-black); min-height: 100vh; }
-        .container { width: 100%; }
-        .card { max-width: 1440px; margin-inline: auto; background: var(--ivory); }
-        .header { display: grid; align-items: end; justify-items: center; position: relative; isolation: isolate; overflow: hidden; min-height: clamp(510px, 57vw, 675px); padding: 26px 20px clamp(35px, 6vw, 72px); background: #111111; color: var(--ivory); text-align: center; }
+        body {
+            min-height: 100vh;
+            background: var(--forest);
+            color: var(--white);
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+        h1, h2, h3, .section-title, .footer-text { font-family: Georgia, serif; font-weight: 400; }
+        h2, .section-title { font-size: clamp(31px, 5.5vw, 54px); line-height: 1.08; letter-spacing: -.035em; }
+        h3 { font-size: clamp(21px, 3vw, 27px); line-height: 1.15; }
+        .header {
+            position: relative; isolation: isolate; overflow: hidden; display: grid;
+            align-items: end; justify-items: center; min-height: clamp(510px, 57vw, 675px);
+            padding: 26px var(--gutter) clamp(30px, 5vw, 55px); text-align: center;
+        }
         .hero-portrait { position: absolute; inset: 0; display: grid; justify-items: center; align-items: start; z-index: -1; }
-        .hero-portrait img { display: block; width: min(100%, 660px); height: auto; aspect-ratio: 1; object-fit: cover; mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
-        .hero-portrait::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 22%, rgb(17 17 17 / 10%) 41%, rgb(17 17 17 / 82%) 73%, #111111 98%); }
-        .hero-content { max-width: 920px; width: 100%; }
-        .name { margin: 0 0 12px; font: 400 clamp(48px, 9vw, 104px)/1 Georgia, serif; letter-spacing: -.045em; text-shadow: 0 3px 24px #111111; }
-        .title { margin: 0 auto; max-width: 42ch; color: #F1DFA8; font-size: clamp(14px, 2vw, 17px); line-height: 1.45; }
-        .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 25px; }
-        .hero-button { display: inline-flex; align-items: center; justify-content: center; padding: 11px 19px; min-height: 46px; border: 1px solid var(--gold); color: var(--ivory); text-decoration: none; font-weight: 750; font-size: .9rem; }
-        .hero-button:hover { background: #29241b; }
-        .hero-primary, .hero-primary:hover { background: var(--gold); color: var(--lux-black); }
-        .hero-button:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; }
-        .video-testimonial { padding: 30px 28px 32px; background: linear-gradient(135deg, #111111 0%, #2B2B2B 100%); text-align: center; border-top: 1px solid rgba(200,169,107,0.3); border-bottom: 1px solid rgba(200,169,107,0.3); }
-        .video-testimonial .eyebrow { color: var(--gold); font-size: 11px; font-weight: 850; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 8px; }
-        .video-testimonial h2 { color: #fff; font-size: 23px; line-height: 1.15; margin-bottom: 9px; }
-        .video-testimonial p { color: rgba(248,245,239,.72); font-size: 13px; line-height: 1.55; margin: 0 auto 17px; max-width: 410px; }
-        .testimonial-carousel { position: relative; overflow: hidden; }
+        .hero-portrait img {
+            display: block; width: min(100%, 660px); height: auto; aspect-ratio: 1; object-fit: cover;
+            mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+        }
+        .hero-portrait::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 24%, rgb(24 58 45 / 12%) 42%, rgb(24 58 45 / 82%) 75%, var(--forest) 100%);
+        }
+        .hero-content { max-width: var(--content-width); width: 100%; }
+        .name { margin-bottom: 12px; font-size: clamp(48px, 9vw, 104px); line-height: 1; letter-spacing: -.045em; text-shadow: 0 3px 24px #14291f; }
+        .title { margin-inline: auto; max-width: 42ch; color: var(--copy); font-size: clamp(14px, 2vw, 17px); line-height: 1.5; }
+        .hero-actions, .founder-actions, .carousel-controls, .social-links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .hero-actions, .carousel-controls, .social-links { justify-content: center; }
+        .hero-actions { margin-top: 24px; }
+        .hero-button, .founder-link, .founder-controls button, .carousel-btn, .workshop-cta, .social-link {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            min-height: 44px; border: 1px solid var(--white); background: var(--white); color: var(--forest);
+            border-radius: 3px; padding: 9px 16px; text-decoration: none; font-size: .92rem; font-weight: 750;
+        }
+        .hero-button, .workshop-cta { min-height: 48px; }
+        .hero-button:not(.hero-primary) { background: transparent; color: var(--white); }
+        .hero-button:not(.hero-primary):hover { background: rgb(255 255 255 / 12%); }
+        .hero-primary:hover, .founder-link:hover, .founder-controls button:enabled:hover,
+        .carousel-btn:hover, .workshop-cta:hover, .social-link:hover { background: var(--soft); }
+        .founder-intro, .video-testimonial, .workshop-promo, .success-section, .links-section, .footer {
+            padding: var(--section-space) var(--gutter) 0;
+        }
+        .founder-intro, .links-section { scroll-margin-top: 18px; }
+        .founder-inner, .links-section { max-width: calc(var(--content-width) + 2 * var(--gutter)); margin-inline: auto; }
+        .founder-inner { max-width: var(--content-width); }
+        .founder-summary { max-width: 68ch; }
+        .founder-summary h2 { margin-bottom: 12px; }
+        .founder-summary p, .founder-highlights p, .video-testimonial p, .workshop-copy, .success-heading p, .testimonial-card p, .cta-text {
+            color: var(--copy); line-height: 1.65;
+        }
+        .founder-highlights {
+            display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+            margin: 24px 0 0; border-block: 1px solid var(--trim);
+            scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 62%) transparent;
+        }
+        .founder-highlights article { flex: 0 0 79%; min-width: 0; padding: 20px clamp(15px, 3vw, 28px); border-right: 1px solid var(--trim); scroll-snap-align: start; }
+        .founder-highlights article:first-child { padding-left: 0; }
+        .founder-highlights article:last-child { border: 0; scroll-snap-align: end; }
+        .founder-highlights p { font-size: .9rem; margin-top: 7px; }
+        .founder-actions { justify-content: space-between; margin-top: 16px; }
+        .founder-controls { display: flex; gap: 8px; }
+        .founder-controls button, .carousel-btn, .social-link { width: 44px; padding: 0; font-size: 1.1rem; }
+        .founder-controls button, .carousel-btn { cursor: pointer; }
+        .founder-controls button:disabled { background: transparent; color: var(--white); opacity: .5; cursor: default; }
+        .video-testimonial, .workshop-promo, .success-heading, .footer { text-align: center; }
+        .eyebrow, .workshop-kicker, .highlight-label, .audio-label {
+            font-size: .75rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase;
+        }
+        .eyebrow, .workshop-kicker { margin-bottom: 10px; }
+        .video-testimonial > p, .success-heading p, .workshop-copy { max-width: 58ch; margin: 12px auto 20px; }
+        .testimonial-carousel { max-width: var(--media-width); margin-inline: auto; overflow: hidden; }
         .testimonial-track { display: flex; transition: transform .4s ease; }
         .testimonial-slide { min-width: 100%; }
-        .video-testimonial video { display: block; width: 100%; max-height: 560px; background: #000; border-radius: 16px; border: 1px solid rgba(200,169,107,.35); box-shadow: 0 16px 38px rgba(0,0,0,.28); }
-        .carousel-controls { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:15px; }
-        .carousel-btn { width:40px; height:40px; border-radius:50%; border:1px solid rgba(200,169,107,.55); background:#111; color:var(--gold); cursor:pointer; font-size:18px; }
-        .carousel-dots { display:flex; gap:7px; }
-        .carousel-dot { width:8px; height:8px; border-radius:50%; border:0; padding:0; background:rgba(248,245,239,.32); cursor:pointer; }
-        .carousel-dot.active { background:var(--gold); }
-
-        .highlights { display: flex; justify-content: space-around; padding: 22px 0; border-top: 1px solid var(--line); margin: 0 28px; gap: 15px; }
-        .highlight-item { text-align: center; flex: 1; }
-        .highlight-number { font-size: 22px; font-weight: 800; background: linear-gradient(135deg, var(--gold), var(--bronze)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .highlight-label { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 650; }
-        .workshop-promo { margin: 0; padding: 34px 28px 36px; text-align: center; color: #fff; background: radial-gradient(circle at top right, rgba(200,169,107,.24), transparent 40%), linear-gradient(145deg,#070707 0%,#171717 58%,#2B2B2B 100%); border-top: 1px solid rgba(200,169,107,.35); border-bottom: 1px solid rgba(200,169,107,.35); }
-        .workshop-kicker { display:inline-block; margin-bottom:13px; padding:7px 13px; border:1px solid rgba(200,169,107,.55); border-radius:999px; color:#F1DFA8; font-size:11px; font-weight:850; letter-spacing:1.2px; text-transform:uppercase; }
-        .workshop-promo h2 { font-size:27px; line-height:1.08; margin-bottom:12px; letter-spacing:-.6px; }
-        .workshop-hook { color:#F1DFA8; font-size:15px; font-weight:750; line-height:1.45; margin:0 auto 13px; max-width:430px; }
-        .workshop-copy { color:rgba(248,245,239,.8); font-size:13.5px; line-height:1.6; margin:0 auto 18px; max-width:440px; }
-        .workshop-meta { color:#fff; font-size:12px; font-weight:800; letter-spacing:.25px; margin-bottom:19px; }
-        .workshop-cta { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; padding:15px 18px; border-radius:14px; background:linear-gradient(135deg,#D9BE7C 0%,var(--gold) 100%); color:#111; text-decoration:none; font-size:14px; font-weight:900; box-shadow:0 12px 28px rgba(200,169,107,.18); transition:.25s ease; }
-        .workshop-cta:hover { transform:translateY(-3px); box-shadow:0 16px 35px rgba(200,169,107,.28); }
-        .success-section { padding: 32px 25px; background: linear-gradient(135deg, #111111 0%, #2B2B2B 100%); border-top: 1px solid rgba(200,169,107,0.22); border-bottom: 1px solid rgba(200,169,107,0.22); }
-        .success-heading { text-align: center; margin-bottom: 22px; }
-        .success-heading h2 { color: var(--gold); font-size: 22px; font-weight: 850; letter-spacing: -0.3px; margin-bottom: 8px; }
-        .success-heading p { color: rgba(248,245,239,0.76); font-size: 13px; line-height: 1.55; max-width: 420px; margin: 0 auto; }
-        .testimonial-card { background: linear-gradient(135deg, rgba(255,252,246,0.98) 0%, rgba(248,245,239,0.97) 100%); border: 1px solid rgba(200,169,107,0.30); border-radius: 16px; padding: 18px 18px 16px; margin-bottom: 14px; box-shadow: 0 14px 30px rgba(0,0,0,0.18); position: relative; overflow: hidden; }
-        .testimonial-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--bronze)); }
-        .stars { color: var(--gold); font-size: 14px; letter-spacing: 1px; margin-bottom: 10px; }
-        .testimonial-card p { color: var(--charcoal); font-size: 13.5px; line-height: 1.65; margin-bottom: 12px; }
-        .testimonial-name { color: var(--bronze); font-size: 13px; font-weight: 800; text-align: right; }
-        .links-section { padding: 30px 25px; }
-        .section-title { font-size: 12px; color: var(--bronze); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; font-weight: 800; }
-        .link-button { display: flex; align-items: center; width: 100%; padding: 16px 20px; margin-bottom: 13px; background: linear-gradient(135deg, #D9BE7C 0%, var(--gold) 100%); color: #111111; text-decoration: none; border-radius: 14px; font-weight: 800; text-align: left; transition: all 0.3s cubic-bezier(0.4,0,0.2,1); font-size: 15px; border: 1px solid rgba(140,106,67,0.35); cursor: pointer; position: relative; overflow: hidden; }
-        .link-button.secondary { background: linear-gradient(135deg, #111111 0%, #2B2B2B 100%); color: var(--gold); border: 1px solid rgba(200,169,107,0.45); }
-        .link-icon { font-size: 20px; margin-right: 12px; } .link-text { flex:1; } .link-arrow { font-size:16px; margin-left:auto; opacity:.8; }
-        .footer { background: linear-gradient(135deg, #111111 0%, #2B2B2B 100%); padding: 28px 25px; text-align: center; border-top: 1px solid rgba(200,169,107,0.22); }
-        .footer-text { font-size: 13px; color: var(--gold); margin-bottom: 18px; font-weight: 650; }
-        .social-links { display:flex; justify-content:center; gap:12px; margin-bottom:15px; }
-        .social-link { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#D9BE7C,var(--gold)); color:#111; display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:18px; font-weight:800; }
-        .divider { width:50px; height:3px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:15px auto; border-radius:2px; }
-        .cta-text { font-size:12px; color:rgba(248,245,239,.72); margin-top:12px; font-style:italic; }
-        @media (max-width:480px) { .workshop-promo{padding:30px 20px 32px}.workshop-promo h2{font-size:24px}.success-section{padding:30px 18px}.success-heading h2{font-size:20px}.testimonial-card{padding:17px 16px 15px}.link-button{padding:14px 16px;font-size:14px}.highlights{margin:0 18px;gap:10px}.highlight-number{font-size:19px}.highlight-label{font-size:10px} }
-        .video-testimonial { background: linear-gradient(180deg, #111111, #24221e); border-top: 0; }
-        .testimonial-carousel { max-width: 740px; margin-inline: auto; }
-        .workshop-promo .workshop-cta, .highlights { max-width: 740px; margin-inline: auto; }
-
-        .success-section { max-width: none; }
-        .success-section .testimonial-card { max-width: 740px; margin-inline: auto; }
-        .links-section { max-width: 960px; margin-inline: auto; scroll-margin-top: 20px; }
+        .video-testimonial video { display: block; width: 100%; max-height: 440px; background: #122c22; border: 1px solid var(--trim); border-radius: 4px; }
+        .audio-story { padding: 24px 12px; border-block: 1px solid var(--trim); text-align: left; }
+        .audio-story h3 { margin: 8px 0; }
+        .audio-story p { margin-bottom: 14px; }
+        .audio-story audio { display: block; width: 100%; }
+        .carousel-controls { margin-top: 14px; }
+        .carousel-dots { display: flex; gap: 2px; }
+        .carousel-dot { display: grid; place-items: center; width: 24px; height: 30px; border: 0; background: transparent; cursor: pointer; }
+        .carousel-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / 44%); }
+        .carousel-dot.active::before { background: var(--white); }
+        .highlights { display: flex; justify-content: space-around; gap: 12px; width: calc(100% - 2 * var(--gutter)); max-width: var(--media-width); margin: clamp(28px, 5vw, 54px) auto 0; padding: 20px 0; border-block: 1px solid var(--trim); text-align: center; }
+        .highlight-item { flex: 1; }
+        .highlight-number { font: 400 clamp(23px, 4vw, 39px)/1.1 Georgia, serif; }
+        .highlight-label { margin-top: 6px; color: var(--copy); font-size: clamp(.58rem, 1.6vw, .75rem); }
+        .workshop-hook { margin: 12px auto; color: var(--copy); font-weight: 700; }
+        .workshop-meta { margin: 0 auto 18px; color: var(--copy); font-size: .82rem; }
+        .success-heading { margin-bottom: 24px; }
+        .testimonial-card { max-width: var(--media-width); margin-inline: auto; padding: 17px 0; border-top: 1px solid var(--trim); }
+        .testimonial-card:last-child { border-bottom: 1px solid var(--trim); }
+        .stars { font-size: .79rem; letter-spacing: .13em; margin-bottom: 7px; }
+        .testimonial-name { margin-top: 8px; font-size: .83rem; font-weight: 700; }
+        .section-title { margin-bottom: 13px; }
+        .section-title:not(:first-child) { margin-top: 22px; }
+        .link-button { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 0; border-bottom: 1px solid var(--trim); color: var(--white); text-decoration: none; font-weight: 700; }
+        .link-button:hover .link-text { text-decoration: underline; text-underline-offset: 4px; }
+        .link-text { flex: 1; }
+        .link-icon { flex: 0 0 21px; text-align: center; }
+        .footer { padding-bottom: clamp(34px, 6vw, 60px); }
+        .footer-text { margin-bottom: 13px; font-size: 27px; }
+        .cta-text { margin-top: 11px; font-size: .86rem; }
+        @media (min-width: 600px) { .founder-highlights article { flex-basis: 43%; } }
         @media (min-width: 700px) {
-            .links-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-block: 45px; }
-            .links-section .section-title { grid-column: 1 / -1; margin-bottom: 6px; }
-            .links-section .link-button { margin-bottom: 0; }
-            .video-testimonial, .workshop-promo, .success-section { padding-block: 50px; }
+            .links-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 25px; }
+            .section-title { grid-column: 1 / -1; }
         }
+        @media (min-width: 960px) { .founder-highlights article { flex-basis: 30%; } }
         @media (max-width: 600px) {
             .header { min-height: clamp(435px, 120vw, 570px); }
             .hero-portrait img { width: 100%; mask-image: none; }
         }
         @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
+            html, .founder-highlights { scroll-behavior: auto; }
             .testimonial-track { transition: none; }
         }
-        :root { --founder-forest: #183a2d; --founder-white: #fff; --founder-trim: rgb(255 255 255 / 36%); }
-        .founder-intro { padding: clamp(38px, 6vw, 74px) 24px; scroll-margin-top: 12px; background: linear-gradient(180deg, #111111 0, var(--founder-forest) 100px); color: var(--founder-white); }
-        .founder-inner { max-width: 940px; margin-inline: auto; }
-        .founder-summary { max-width: 68ch; }
-        .founder-summary h2 { margin-bottom: 12px; font: 400 clamp(36px, 5vw, 58px)/1.06 Georgia, serif; letter-spacing: -.035em; }
-        .founder-summary p, .founder-highlights p { color: rgb(255 255 255 / 88%); line-height: 1.6; }
-        .founder-highlights { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; margin: 25px 0 0; border-block: 1px solid var(--founder-trim); scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 62%) transparent; }
-        .founder-highlights article { flex: 0 0 79%; min-width: 0; padding: 20px clamp(15px, 3vw, 28px) 23px; border-right: 1px solid var(--founder-trim); scroll-snap-align: start; }
-        .founder-highlights article:first-child { padding-left: 0; }
-        .founder-highlights article:last-child { border: 0; scroll-snap-align: end; }
-        .founder-highlights h3 { margin-bottom: 7px; font: 400 clamp(21px, 3vw, 27px)/1.15 Georgia, serif; }
-        .founder-highlights p { font-size: .88rem; }
-        .founder-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-        .founder-controls:not([hidden]) { display: flex; gap: 8px; }
-        .founder-link, .founder-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid var(--founder-white); background: var(--founder-white); color: var(--founder-forest); }
-        .founder-link { padding: 0 14px; text-decoration: none; font-size: .9rem; font-weight: 750; }
-        .founder-controls button { width: 44px; font-size: 1.17rem; cursor: pointer; }
-        .founder-controls button:disabled { background: transparent; color: var(--founder-white); opacity: .5; cursor: default; }
-        .founder-link:hover, .founder-controls button:enabled:hover { background: #e1ede4; }
-        .founder-intro :focus-visible { outline: 2px solid var(--founder-white); outline-offset: 3px; }
-        .video-testimonial { background: linear-gradient(180deg, var(--founder-forest) 0, #24221e 200px); }
-        @media (min-width: 600px) { .founder-highlights article { flex-basis: 43%; } }
-        @media (min-width: 960px) { .founder-highlights article { flex-basis: 30%; } }
-        @media (prefers-reduced-motion: reduce) { .founder-highlights { scroll-behavior: auto; } }
     </style>
 </head>
 <body>
@@ -165,12 +186,12 @@
                 </div>
             </div>
         </section>
-        <section class="video-testimonial"><div class="eyebrow">Client Testimonials</div><h2>Hear It From People Who Did the Work</h2><p>Real perspectives from people who experienced the SOLIFIC approach firsthand.</p><div class="testimonial-carousel"><div class="testimonial-track" id="testimonialTrack"><div class="testimonial-slide"><video controls playsinline preload="metadata"><source src="868f9f560a054f4a9d9491508d9b96a3.MOV" type="video/quicktime">Your browser does not support embedded video.</video></div><div class="testimonial-slide"><video controls playsinline preload="metadata"><source src="Snapinsta.app_video_8C489280DE0ED6747B363E288AB770BF_video_dashinit%202.mp4" type="video/mp4">Your browser does not support embedded video.</video></div><div class="testimonial-slide"><div style="padding:26px 18px;background:#0b0b0b;border:1px solid rgba(200,169,107,.35);border-radius:16px;text-align:left;"><div style="color:var(--gold);font-weight:850;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Audio Testimonial</div><h3 style="color:#fff;margin:0 0 8px;font-size:20px;">A Family Wellness Story</h3><p style="color:rgba(248,245,239,.72);font-size:13px;line-height:1.55;margin:0 0 16px;">Hear a personal account of the guidance and support one family received during a difficult health journey.</p><audio controls preload="metadata" style="width:100%;"><source src="Cancer%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div><div class="testimonial-slide"><div style="padding:26px 18px;background:#0b0b0b;border:1px solid rgba(200,169,107,.35);border-radius:16px;text-align:left;"><div style="color:var(--gold);font-weight:850;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Audio Testimonial</div><h3 style="color:#fff;margin:0 0 8px;font-size:20px;">Gut Wellness Experience</h3><p style="color:rgba(248,245,239,.72);font-size:13px;line-height:1.55;margin:0 0 16px;">A personal testimonial sharing an experience with SOLIFIC wellness guidance.</p><audio controls preload="metadata" style="width:100%;"><source src="Gut%20flush%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div><div class="testimonial-slide"><div style="padding:26px 18px;background:#0b0b0b;border:1px solid rgba(200,169,107,.35);border-radius:16px;text-align:left;"><div style="color:var(--gold);font-weight:850;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Audio Testimonial</div><h3 style="color:#fff;margin:0 0 8px;font-size:20px;">Overall Wellness Experience</h3><p style="color:rgba(248,245,239,.72);font-size:13px;line-height:1.55;margin:0 0 16px;">A personal account of a wellness journey and the support received along the way.</p><audio controls preload="metadata" style="width:100%;"><source src="Overall%20health%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div></div></div><div class="carousel-controls"><button class="carousel-btn" id="testimonialPrev" aria-label="Previous testimonial">‹</button><div class="carousel-dots"><button class="carousel-dot active" data-slide="0" aria-label="Show testimonial 1"></button><button class="carousel-dot" data-slide="1" aria-label="Show testimonial 2"></button><button class="carousel-dot" data-slide="2" aria-label="Show testimonial 3"></button><button class="carousel-dot" data-slide="3" aria-label="Show testimonial 4"></button><button class="carousel-dot" data-slide="4" aria-label="Show testimonial 5"></button></div><button class="carousel-btn" id="testimonialNext" aria-label="Next testimonial">›</button></div></section>
+        <section class="video-testimonial"><div class="eyebrow">Client Testimonials</div><h2>Hear It From People Who Did the Work</h2><p>Real perspectives from people who experienced the SOLIFIC approach firsthand.</p><div class="testimonial-carousel"><div class="testimonial-track" id="testimonialTrack"><div class="testimonial-slide"><video controls playsinline preload="metadata"><source src="868f9f560a054f4a9d9491508d9b96a3.MOV" type="video/quicktime">Your browser does not support embedded video.</video></div><div class="testimonial-slide"><video controls playsinline preload="metadata"><source src="Snapinsta.app_video_8C489280DE0ED6747B363E288AB770BF_video_dashinit%202.mp4" type="video/mp4">Your browser does not support embedded video.</video></div><div class="testimonial-slide"><div class="audio-story"><div class="audio-label">Audio Testimonial</div><h3>A Family Wellness Story</h3><p>Hear a personal account of the guidance and support one family received during a difficult health journey.</p><audio controls preload="metadata"><source src="Cancer%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div><div class="testimonial-slide"><div class="audio-story"><div class="audio-label">Audio Testimonial</div><h3>Gut Wellness Experience</h3><p>A personal testimonial sharing an experience with SOLIFIC wellness guidance.</p><audio controls preload="metadata"><source src="Gut%20flush%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div><div class="testimonial-slide"><div class="audio-story"><div class="audio-label">Audio Testimonial</div><h3>Overall Wellness Experience</h3><p>A personal account of a wellness journey and the support received along the way.</p><audio controls preload="metadata"><source src="Overall%20health%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div></div></div><div class="carousel-controls"><button class="carousel-btn" id="testimonialPrev" aria-label="Previous testimonial">‹</button><div class="carousel-dots"><button class="carousel-dot active" data-slide="0" aria-label="Show testimonial 1"></button><button class="carousel-dot" data-slide="1" aria-label="Show testimonial 2"></button><button class="carousel-dot" data-slide="2" aria-label="Show testimonial 3"></button><button class="carousel-dot" data-slide="3" aria-label="Show testimonial 4"></button><button class="carousel-dot" data-slide="4" aria-label="Show testimonial 5"></button></div><button class="carousel-btn" id="testimonialNext" aria-label="Next testimonial">›</button></div></section>
         <div class="highlights"><div class="highlight-item"><div class="highlight-number">1000+</div><div class="highlight-label">People Healed</div></div><div class="highlight-item"><div class="highlight-number">4+</div><div class="highlight-label">Years Experience</div></div><div class="highlight-item"><div class="highlight-number">107K</div><div class="highlight-label">Followers</div></div></div>
         <section class="workshop-promo"><div class="workshop-kicker">Personalized Wellness • $75 One-Time</div><h2>Get Your Personalized Wellness Plan Today</h2><p class="workshop-hook">Your goals. Your lifestyle. A plan built for you.</p><p class="workshop-copy">Receive personalized meal options, a workout plan, mindful practices, daily wellness habits, and herbal support considerations, delivered privately through Notion.</p><div class="workshop-meta">PERSONALIZED PLAN • $75</div><a class="workshop-cta" href="https://solific-vitality-flow.lovable.app/offers/personalized-wellness-plan">EXPLORE PERSONALIZED PLANS <span>→</span></a></section>
         <div class="success-section"><div class="success-heading"><h2>Real Stories. Real Results.</h2><p>Helping individuals transform their health through education, nutrition, lifestyle, and personalized support.</p></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"After being diagnosed with diabetes, I felt lost and frustrated. Working with LaMarco helped me understand the role nutrition, consistency, and daily habits play in overall wellness. Over time, I lost weight, gained energy, and saw improvements that I never thought were possible."</p><div class="testimonial-name">— Michael R.</div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"I was dealing with HSV and had spent years searching for answers. LaMarco's guidance gave me structure, education, and a new perspective on supporting my body naturally. The transformation in my health, confidence, and overall well-being has been life-changing."</p><div class="testimonial-name">— Jessica M.</div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"I came to LaMarco after receiving a cancer diagnosis and wanting to improve my overall health. His approach helped me focus on nutrition, lifestyle, and creating healthier daily habits. I felt more empowered, informed, and supported throughout my wellness journey."</p><div class="testimonial-name">— David T.</div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"I lost over 65 pounds following LaMarco's recommendations. More importantly, I developed a healthier relationship with food and finally created habits I could maintain long-term."</p><div class="testimonial-name">— Amanda L.</div></div></div>
-        <div class="links-section" id="get-connected"><div class="section-title">Take Action Today</div><a href="https://solific-vitality-flow.lovable.app/offers/personalized-wellness-plan" class="link-button"><span class="link-icon">🌿</span><span class="link-text">Personalized Wellness Plan — $75</span><span class="link-arrow">→</span></a><a href="https://solific-vitality-flow.lovable.app/offers/hsv-wellness-reset" class="link-button"><span class="link-icon">🌿</span><span class="link-text">30-Day HSV Wellness Reset</span><span class="link-arrow">→</span></a><a href="https://solific-vitality-flow.lovable.app/products" class="link-button secondary"><span class="link-icon">⚡</span><span class="link-text">Life Capsules | SOLIFIC Herbs</span><span class="link-arrow">→</span></a><a href="https://natureshealthhaven.com/?ref=site" class="link-button secondary"><span class="link-icon">🌱</span><span class="link-text">Nature's Health Haven</span><span class="link-arrow">→</span></a><div class="section-title" style="margin-top:26px;">Build Your Business</div><a href="https://lamarco99.github.io/lamarco-bio/bss/" class="link-button secondary"><span class="link-icon" aria-hidden="true">💼</span><span class="link-text">Business Systems Studio<span style="display:block;font-size:12px;font-weight:500;line-height:1.5;margin-top:4px;">Digital assets, business ideas &amp; systems consulting</span></span><span class="link-arrow" aria-hidden="true">→</span></a><div class="section-title" style="margin-top:26px;">About</div><a href="https://solific-vitality-flow.lovable.app/lamarco" class="link-button secondary"><span class="link-icon">👤</span><span class="link-text">About LaMarco</span><span class="link-arrow">→</span></a></div>
-        <div class="footer"><div class="divider"></div><div class="footer-text">Connect With Me</div><div class="social-links"><a href="https://instagram.com/_iamlamarco" class="social-link" title="Instagram">📸</a><a href="https://www.facebook.com/lamarco.collins" class="social-link" title="Facebook">f</a></div><p class="cta-text">Follow for daily wellness insights &amp; plant-based living tips</p></div>
+        <div class="links-section" id="get-connected"><div class="section-title">Take Action Today</div><a href="https://solific-vitality-flow.lovable.app/offers/personalized-wellness-plan" class="link-button"><span class="link-icon">🌿</span><span class="link-text">Personalized Wellness Plan — $75</span><span class="link-arrow">→</span></a><a href="https://solific-vitality-flow.lovable.app/offers/hsv-wellness-reset" class="link-button"><span class="link-icon">🌿</span><span class="link-text">30-Day HSV Wellness Reset</span><span class="link-arrow">→</span></a><a href="https://solific-vitality-flow.lovable.app/products" class="link-button secondary"><span class="link-icon">⚡</span><span class="link-text">Life Capsules | SOLIFIC Herbs</span><span class="link-arrow">→</span></a><a href="https://natureshealthhaven.com/?ref=site" class="link-button secondary"><span class="link-icon">🌱</span><span class="link-text">Nature's Health Haven</span><span class="link-arrow">→</span></a><div class="section-title">Build Your Business</div><a href="https://lamarco99.github.io/lamarco-bio/bss/" class="link-button secondary"><span class="link-icon" aria-hidden="true">💼</span><span class="link-text">Business Systems Studio<span style="display:block;font-size:12px;font-weight:500;line-height:1.5;margin-top:4px;">Digital assets, business ideas &amp; systems consulting</span></span><span class="link-arrow" aria-hidden="true">→</span></a><div class="section-title">About</div><a href="https://solific-vitality-flow.lovable.app/lamarco" class="link-button secondary"><span class="link-icon">👤</span><span class="link-text">About LaMarco</span><span class="link-arrow">→</span></a></div>
+        <div class="footer"><div class="footer-text">Connect With Me</div><div class="social-links"><a href="https://instagram.com/_iamlamarco" class="social-link" title="Instagram">📸</a><a href="https://www.facebook.com/lamarco.collins" class="social-link" title="Facebook">f</a></div><p class="cta-text">Follow for daily wellness insights &amp; plant-based living tips</p></div>
     </div></div>
 <script>
 (function(){const track=document.getElementById('testimonialTrack');if(!track)return;const dots=[...document.querySelectorAll('.carousel-dot')];const slides=[...track.querySelectorAll('.testimonial-slide')];let current=0;function show(i){slides[current].querySelector('video, audio')?.pause();current=(i+slides.length)%slides.length;track.style.transform='translateX(-'+(current*100)+'%)';dots.forEach((d,n)=>d.classList.toggle('active',n===current));}document.getElementById('testimonialPrev').addEventListener('click',()=>show(current-1));document.getElementById('testimonialNext').addEventListener('click',()=>show(current+1));dots.forEach(d=>d.addEventListener('click',()=>show(Number(d.dataset.slide))));})();
