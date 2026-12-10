@@ -38,8 +38,7 @@
         .carousel-dots { display:flex; gap:7px; }
         .carousel-dot { width:8px; height:8px; border-radius:50%; border:0; padding:0; background:rgba(248,245,239,.32); cursor:pointer; }
         .carousel-dot.active { background:var(--gold); }
-        .bio { padding: 38px 32px 34px; background: linear-gradient(135deg, var(--soft-ivory) 0%, var(--ivory) 100%); text-align: left; font-size: 15px; line-height: 1.75; color: var(--charcoal); border-bottom: 1px solid var(--line); position: relative; }
-        .bio p { margin-bottom: 16px; } .bio p:last-child { margin-bottom: 0; }
+
         .highlights { display: flex; justify-content: space-around; padding: 22px 0; border-top: 1px solid var(--line); margin: 0 28px; gap: 15px; }
         .highlight-item { text-align: center; flex: 1; }
         .highlight-number { font-size: 22px; font-weight: 800; background: linear-gradient(135deg, var(--gold), var(--bronze)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
@@ -72,11 +71,11 @@
         .social-link { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#D9BE7C,var(--gold)); color:#111; display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:18px; font-weight:800; }
         .divider { width:50px; height:3px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:15px auto; border-radius:2px; }
         .cta-text { font-size:12px; color:rgba(248,245,239,.72); margin-top:12px; font-style:italic; }
-        @media (max-width:480px) { .bio{padding:30px 22px 28px;font-size:14px;line-height:1.72}.workshop-promo{padding:30px 20px 32px}.workshop-promo h2{font-size:24px}.success-section{padding:30px 18px}.success-heading h2{font-size:20px}.testimonial-card{padding:17px 16px 15px}.link-button{padding:14px 16px;font-size:14px}.highlights{margin:0 18px;gap:10px}.highlight-number{font-size:19px}.highlight-label{font-size:10px} }
+        @media (max-width:480px) { .workshop-promo{padding:30px 20px 32px}.workshop-promo h2{font-size:24px}.success-section{padding:30px 18px}.success-heading h2{font-size:20px}.testimonial-card{padding:17px 16px 15px}.link-button{padding:14px 16px;font-size:14px}.highlights{margin:0 18px;gap:10px}.highlight-number{font-size:19px}.highlight-label{font-size:10px} }
         .video-testimonial { background: linear-gradient(180deg, #111111, #24221e); border-top: 0; }
         .testimonial-carousel { max-width: 740px; margin-inline: auto; }
-        .bio > p, .workshop-promo .workshop-cta, .highlights { max-width: 740px; margin-inline: auto; }
-        .bio { scroll-margin-top: 20px; }
+        .workshop-promo .workshop-cta, .highlights { max-width: 740px; margin-inline: auto; }
+
         .success-section { max-width: none; }
         .success-section .testimonial-card { max-width: 740px; margin-inline: auto; }
         .links-section { max-width: 960px; margin-inline: auto; scroll-margin-top: 20px; }
@@ -84,7 +83,7 @@
             .links-section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-block: 45px; }
             .links-section .section-title { grid-column: 1 / -1; margin-bottom: 6px; }
             .links-section .link-button { margin-bottom: 0; }
-            .video-testimonial, .bio, .workshop-promo, .success-section { padding-block: 50px; }
+            .video-testimonial, .workshop-promo, .success-section { padding-block: 50px; }
         }
         @media (max-width: 600px) {
             .header { min-height: clamp(435px, 120vw, 570px); }
@@ -94,6 +93,19 @@
             html { scroll-behavior: auto; }
             .testimonial-track { transition: none; }
         }
+        .founder-intro { padding: clamp(34px, 6vw, 65px) 24px; scroll-margin-top: 20px; background: var(--ivory); color: var(--charcoal); }
+        .founder-inner { max-width: 940px; margin-inline: auto; }
+        .founder-summary { max-width: 68ch; }
+        .founder-summary h2 { margin-bottom: 12px; color: var(--lux-black); font: 400 clamp(36px, 5vw, 58px)/1.06 Georgia, serif; letter-spacing: -.035em; }
+        .founder-summary p, .founder-highlights p { line-height: 1.6; }
+        .founder-highlights { display: grid; gap: 16px 26px; margin-block: 22px; }
+        .founder-highlights article { min-width: 0; border-top: 1px solid var(--bronze); padding-top: 11px; }
+        .founder-highlights h3 { margin-bottom: 5px; color: var(--lux-black); font: 400 21px/1.2 Georgia, serif; }
+        .founder-highlights p { font-size: .88rem; }
+        .founder-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--lux-black); font-size: .9rem; font-weight: 750; text-underline-offset: 4px; }
+        .founder-link:focus-visible { outline: 2px solid var(--bronze); outline-offset: 4px; }
+        @media (min-width: 600px) { .founder-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 960px) { .founder-highlights { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     </style>
 </head>
 <body>
@@ -109,8 +121,34 @@
                 </div>
             </div>
         </header>
+        <section class="founder-intro" id="about" aria-labelledby="founder-title">
+            <div class="founder-inner">
+                <div class="founder-summary">
+                    <h2 id="founder-title">About LaMarco</h2>
+                    <p>I’m a holistic wellness educator, speaker, and founder of SOLIFIC. My work starts on Chicago’s South Side and brings practical nutrition, herbal education, and intentional daily habits to workshops, community spaces, and online sessions.</p>
+                </div>
+                <div class="founder-highlights">
+                    <article>
+                        <h3>Chicago community work</h3>
+                        <p>Partnered with Wood St. Collective and volunteered with Imagine Englewood If, where I hosted wellness talks.</p>
+                    </article>
+                    <article>
+                        <h3>Speaking &amp; education</h3>
+                        <p>Spoke at GodTalks and led wellness workshops and lectures alongside health professionals.</p>
+                    </article>
+                    <article>
+                        <h3>Product collaboration</h3>
+                        <p>Worked with Nature’s Health Haven on developing natural wellness products.</p>
+                    </article>
+                    <article>
+                        <h3>Media feature</h3>
+                        <p>VoyageHouston interviewed me about my early work in wellness and community education.</p>
+                    </article>
+                </div>
+                <a class="founder-link" href="https://solific-vitality-flow.lovable.app/lamarco">Read my founder story <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
         <section class="video-testimonial"><div class="eyebrow">Client Testimonials</div><h2>Hear It From People Who Did the Work</h2><p>Real perspectives from people who experienced the SOLIFIC approach firsthand.</p><div class="testimonial-carousel"><div class="testimonial-track" id="testimonialTrack"><div class="testimonial-slide"><video controls playsinline preload="metadata"><source src="868f9f560a054f4a9d9491508d9b96a3.MOV" type="video/quicktime">Your browser does not support embedded video.</video></div><div class="testimonial-slide"><video controls playsinline preload="metadata"><source src="Snapinsta.app_video_8C489280DE0ED6747B363E288AB770BF_video_dashinit%202.mp4" type="video/mp4">Your browser does not support embedded video.</video></div><div class="testimonial-slide"><div style="padding:26px 18px;background:#0b0b0b;border:1px solid rgba(200,169,107,.35);border-radius:16px;text-align:left;"><div style="color:var(--gold);font-weight:850;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Audio Testimonial</div><h3 style="color:#fff;margin:0 0 8px;font-size:20px;">A Family Wellness Story</h3><p style="color:rgba(248,245,239,.72);font-size:13px;line-height:1.55;margin:0 0 16px;">Hear a personal account of the guidance and support one family received during a difficult health journey.</p><audio controls preload="metadata" style="width:100%;"><source src="Cancer%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div><div class="testimonial-slide"><div style="padding:26px 18px;background:#0b0b0b;border:1px solid rgba(200,169,107,.35);border-radius:16px;text-align:left;"><div style="color:var(--gold);font-weight:850;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Audio Testimonial</div><h3 style="color:#fff;margin:0 0 8px;font-size:20px;">Gut Wellness Experience</h3><p style="color:rgba(248,245,239,.72);font-size:13px;line-height:1.55;margin:0 0 16px;">A personal testimonial sharing an experience with SOLIFIC wellness guidance.</p><audio controls preload="metadata" style="width:100%;"><source src="Gut%20flush%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div><div class="testimonial-slide"><div style="padding:26px 18px;background:#0b0b0b;border:1px solid rgba(200,169,107,.35);border-radius:16px;text-align:left;"><div style="color:var(--gold);font-weight:850;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Audio Testimonial</div><h3 style="color:#fff;margin:0 0 8px;font-size:20px;">Overall Wellness Experience</h3><p style="color:rgba(248,245,239,.72);font-size:13px;line-height:1.55;margin:0 0 16px;">A personal account of a wellness journey and the support received along the way.</p><audio controls preload="metadata" style="width:100%;"><source src="Overall%20health%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div></div></div><div class="carousel-controls"><button class="carousel-btn" id="testimonialPrev" aria-label="Previous testimonial">‹</button><div class="carousel-dots"><button class="carousel-dot active" data-slide="0" aria-label="Show testimonial 1"></button><button class="carousel-dot" data-slide="1" aria-label="Show testimonial 2"></button><button class="carousel-dot" data-slide="2" aria-label="Show testimonial 3"></button><button class="carousel-dot" data-slide="3" aria-label="Show testimonial 4"></button><button class="carousel-dot" data-slide="4" aria-label="Show testimonial 5"></button></div><button class="carousel-btn" id="testimonialNext" aria-label="Next testimonial">›</button></div></section>
-        <div class="bio" id="about"><p>Helping people reconnect with their bodies, build intentional daily habits, and create sustainable wellness through education, ancestral wisdom, nutrition, and lifestyle.</p><p style="text-align:center; margin-top:20px; font-size:12px; font-weight:800; letter-spacing:1px; color:var(--bronze); text-transform:uppercase;">Wellness • Education • Ancestral Wisdom • Intentional Living</p></div>
         <div class="highlights"><div class="highlight-item"><div class="highlight-number">1000+</div><div class="highlight-label">People Healed</div></div><div class="highlight-item"><div class="highlight-number">4+</div><div class="highlight-label">Years Experience</div></div><div class="highlight-item"><div class="highlight-number">107K</div><div class="highlight-label">Followers</div></div></div>
         <section class="workshop-promo"><div class="workshop-kicker">Personalized Wellness • $75 One-Time</div><h2>Get Your Personalized Wellness Plan Today</h2><p class="workshop-hook">Your goals. Your lifestyle. A plan built for you.</p><p class="workshop-copy">Receive personalized meal options, a workout plan, mindful practices, daily wellness habits, and herbal support considerations, delivered privately through Notion.</p><div class="workshop-meta">PERSONALIZED PLAN • $75</div><a class="workshop-cta" href="https://solific-vitality-flow.lovable.app/offers/personalized-wellness-plan">EXPLORE PERSONALIZED PLANS <span>→</span></a></section>
         <div class="success-section"><div class="success-heading"><h2>Real Stories. Real Results.</h2><p>Helping individuals transform their health through education, nutrition, lifestyle, and personalized support.</p></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"After being diagnosed with diabetes, I felt lost and frustrated. Working with LaMarco helped me understand the role nutrition, consistency, and daily habits play in overall wellness. Over time, I lost weight, gained energy, and saw improvements that I never thought were possible."</p><div class="testimonial-name">— Michael R.</div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"I was dealing with HSV and had spent years searching for answers. LaMarco's guidance gave me structure, education, and a new perspective on supporting my body naturally. The transformation in my health, confidence, and overall well-being has been life-changing."</p><div class="testimonial-name">— Jessica M.</div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"I came to LaMarco after receiving a cancer diagnosis and wanting to improve my overall health. His approach helped me focus on nutrition, lifestyle, and creating healthier daily habits. I felt more empowered, informed, and supported throughout my wellness journey."</p><div class="testimonial-name">— David T.</div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p>"I lost over 65 pounds following LaMarco's recommendations. More importantly, I developed a healthier relationship with food and finally created habits I could maintain long-term."</p><div class="testimonial-name">— Amanda L.</div></div></div>
