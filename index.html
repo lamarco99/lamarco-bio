@@ -93,19 +93,30 @@
             html { scroll-behavior: auto; }
             .testimonial-track { transition: none; }
         }
-        .founder-intro { padding: clamp(34px, 6vw, 65px) 24px; scroll-margin-top: 20px; background: var(--ivory); color: var(--charcoal); }
+        :root { --founder-forest: #183a2d; --founder-white: #fff; --founder-trim: rgb(255 255 255 / 36%); }
+        .founder-intro { padding: clamp(38px, 6vw, 74px) 24px; scroll-margin-top: 12px; background: linear-gradient(180deg, #111111 0, var(--founder-forest) 100px); color: var(--founder-white); }
         .founder-inner { max-width: 940px; margin-inline: auto; }
         .founder-summary { max-width: 68ch; }
-        .founder-summary h2 { margin-bottom: 12px; color: var(--lux-black); font: 400 clamp(36px, 5vw, 58px)/1.06 Georgia, serif; letter-spacing: -.035em; }
-        .founder-summary p, .founder-highlights p { line-height: 1.6; }
-        .founder-highlights { display: grid; gap: 16px 26px; margin-block: 22px; }
-        .founder-highlights article { min-width: 0; border-top: 1px solid var(--bronze); padding-top: 11px; }
-        .founder-highlights h3 { margin-bottom: 5px; color: var(--lux-black); font: 400 21px/1.2 Georgia, serif; }
+        .founder-summary h2 { margin-bottom: 12px; font: 400 clamp(36px, 5vw, 58px)/1.06 Georgia, serif; letter-spacing: -.035em; }
+        .founder-summary p, .founder-highlights p { color: rgb(255 255 255 / 88%); line-height: 1.6; }
+        .founder-highlights { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; margin: 25px 0 0; border-block: 1px solid var(--founder-trim); scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 62%) transparent; }
+        .founder-highlights article { flex: 0 0 79%; min-width: 0; padding: 20px clamp(15px, 3vw, 28px) 23px; border-right: 1px solid var(--founder-trim); scroll-snap-align: start; }
+        .founder-highlights article:first-child { padding-left: 0; }
+        .founder-highlights article:last-child { border: 0; scroll-snap-align: end; }
+        .founder-highlights h3 { margin-bottom: 7px; font: 400 clamp(21px, 3vw, 27px)/1.15 Georgia, serif; }
         .founder-highlights p { font-size: .88rem; }
-        .founder-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--lux-black); font-size: .9rem; font-weight: 750; text-underline-offset: 4px; }
-        .founder-link:focus-visible { outline: 2px solid var(--bronze); outline-offset: 4px; }
-        @media (min-width: 600px) { .founder-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (min-width: 960px) { .founder-highlights { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        .founder-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+        .founder-controls:not([hidden]) { display: flex; gap: 8px; }
+        .founder-link, .founder-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid var(--founder-white); background: var(--founder-white); color: var(--founder-forest); }
+        .founder-link { padding: 0 14px; text-decoration: none; font-size: .9rem; font-weight: 750; }
+        .founder-controls button { width: 44px; font-size: 1.17rem; cursor: pointer; }
+        .founder-controls button:disabled { background: transparent; color: var(--founder-white); opacity: .5; cursor: default; }
+        .founder-link:hover, .founder-controls button:enabled:hover { background: #e1ede4; }
+        .founder-intro :focus-visible { outline: 2px solid var(--founder-white); outline-offset: 3px; }
+        .video-testimonial { background: linear-gradient(180deg, var(--founder-forest) 0, #24221e 200px); }
+        @media (min-width: 600px) { .founder-highlights article { flex-basis: 43%; } }
+        @media (min-width: 960px) { .founder-highlights article { flex-basis: 30%; } }
+        @media (prefers-reduced-motion: reduce) { .founder-highlights { scroll-behavior: auto; } }
     </style>
 </head>
 <body>
@@ -127,7 +138,7 @@
                     <h2 id="founder-title">About LaMarco</h2>
                     <p>I’m a holistic wellness educator, speaker, and founder of SOLIFIC. My work starts on Chicago’s South Side and brings practical nutrition, herbal education, and intentional daily habits to workshops, community spaces, and online sessions.</p>
                 </div>
-                <div class="founder-highlights">
+                <div class="founder-highlights" id="founder-highlights" tabindex="0" role="region" aria-label="Founder highlights. Scroll horizontally for more.">
                     <article>
                         <h3>Chicago community work</h3>
                         <p>Partnered with Wood St. Collective and volunteered with Imagine Englewood If, where I hosted wellness talks.</p>
@@ -145,7 +156,13 @@
                         <p>VoyageHouston interviewed me about my early work in wellness and community education.</p>
                     </article>
                 </div>
-                <a class="founder-link" href="https://solific-vitality-flow.lovable.app/lamarco">Read my founder story <span aria-hidden="true">↗</span></a>
+                <div class="founder-actions">
+                    <a class="founder-link" href="https://solific-vitality-flow.lovable.app/lamarco">Read my founder story <span aria-hidden="true">↗</span></a>
+                    <div class="founder-controls" hidden>
+                        <button type="button" aria-label="Previous founder highlight" aria-controls="founder-highlights">←</button>
+                        <button type="button" aria-label="Next founder highlight" aria-controls="founder-highlights">→</button>
+                    </div>
+                </div>
             </div>
         </section>
         <section class="video-testimonial"><div class="eyebrow">Client Testimonials</div><h2>Hear It From People Who Did the Work</h2><p>Real perspectives from people who experienced the SOLIFIC approach firsthand.</p><div class="testimonial-carousel"><div class="testimonial-track" id="testimonialTrack"><div class="testimonial-slide"><video controls playsinline preload="metadata"><source src="868f9f560a054f4a9d9491508d9b96a3.MOV" type="video/quicktime">Your browser does not support embedded video.</video></div><div class="testimonial-slide"><video controls playsinline preload="metadata"><source src="Snapinsta.app_video_8C489280DE0ED6747B363E288AB770BF_video_dashinit%202.mp4" type="video/mp4">Your browser does not support embedded video.</video></div><div class="testimonial-slide"><div style="padding:26px 18px;background:#0b0b0b;border:1px solid rgba(200,169,107,.35);border-radius:16px;text-align:left;"><div style="color:var(--gold);font-weight:850;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Audio Testimonial</div><h3 style="color:#fff;margin:0 0 8px;font-size:20px;">A Family Wellness Story</h3><p style="color:rgba(248,245,239,.72);font-size:13px;line-height:1.55;margin:0 0 16px;">Hear a personal account of the guidance and support one family received during a difficult health journey.</p><audio controls preload="metadata" style="width:100%;"><source src="Cancer%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div><div class="testimonial-slide"><div style="padding:26px 18px;background:#0b0b0b;border:1px solid rgba(200,169,107,.35);border-radius:16px;text-align:left;"><div style="color:var(--gold);font-weight:850;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Audio Testimonial</div><h3 style="color:#fff;margin:0 0 8px;font-size:20px;">Gut Wellness Experience</h3><p style="color:rgba(248,245,239,.72);font-size:13px;line-height:1.55;margin:0 0 16px;">A personal testimonial sharing an experience with SOLIFIC wellness guidance.</p><audio controls preload="metadata" style="width:100%;"><source src="Gut%20flush%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div><div class="testimonial-slide"><div style="padding:26px 18px;background:#0b0b0b;border:1px solid rgba(200,169,107,.35);border-radius:16px;text-align:left;"><div style="color:var(--gold);font-weight:850;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Audio Testimonial</div><h3 style="color:#fff;margin:0 0 8px;font-size:20px;">Overall Wellness Experience</h3><p style="color:rgba(248,245,239,.72);font-size:13px;line-height:1.55;margin:0 0 16px;">A personal account of a wellness journey and the support received along the way.</p><audio controls preload="metadata" style="width:100%;"><source src="Overall%20health%20testimony%20.mp3" type="audio/mpeg">Your browser does not support embedded audio.</audio></div></div></div></div><div class="carousel-controls"><button class="carousel-btn" id="testimonialPrev" aria-label="Previous testimonial">‹</button><div class="carousel-dots"><button class="carousel-dot active" data-slide="0" aria-label="Show testimonial 1"></button><button class="carousel-dot" data-slide="1" aria-label="Show testimonial 2"></button><button class="carousel-dot" data-slide="2" aria-label="Show testimonial 3"></button><button class="carousel-dot" data-slide="3" aria-label="Show testimonial 4"></button><button class="carousel-dot" data-slide="4" aria-label="Show testimonial 5"></button></div><button class="carousel-btn" id="testimonialNext" aria-label="Next testimonial">›</button></div></section>
@@ -157,6 +174,23 @@
     </div></div>
 <script>
 (function(){const track=document.getElementById('testimonialTrack');if(!track)return;const dots=[...document.querySelectorAll('.carousel-dot')];const slides=[...track.querySelectorAll('.testimonial-slide')];let current=0;function show(i){slides[current].querySelector('video, audio')?.pause();current=(i+slides.length)%slides.length;track.style.transform='translateX(-'+(current*100)+'%)';dots.forEach((d,n)=>d.classList.toggle('active',n===current));}document.getElementById('testimonialPrev').addEventListener('click',()=>show(current-1));document.getElementById('testimonialNext').addEventListener('click',()=>show(current+1));dots.forEach(d=>d.addEventListener('click',()=>show(Number(d.dataset.slide))));})();
+
+(() => {
+    const track = document.querySelector('#founder-highlights');
+    const controls = document.querySelector('.founder-controls');
+    const [previous, next] = controls.querySelectorAll('button');
+    const update = () => {
+        previous.disabled = track.scrollLeft < 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    const move = (direction) => track.scrollBy({ left: direction * track.firstElementChild.getBoundingClientRect().width });
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    controls.hidden = false;
+    update();
+})();
 </script>
 </body>
 </html>
